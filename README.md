@@ -6,7 +6,7 @@ From the AI Assistant chat, from anywhere, the person asks to import Google Docs
 
 - The agent lists the documents in the Drive folder (Google Slides can't become contents) and links the Google account the first time.
 - It reads them and shows how they map to the content structures: the structure and the number of contents per document, and the fields that stay empty.
-- A document that fits no structure: Basic Content, or leave it out.
+- A document that fits no structure: the agent proposes a new structure (Create It or Leave It Out), so everything imports as structured content.
 - It always imports into **Contents** first, as drafts, in a new folder named after the Drive folder. The documents stay in Google Drive as they are.
 - From a project or a task, it then adds each content to its subtask, as an asset, in a folder per task. A document for no task stays only in Contents.
 
