@@ -340,7 +340,7 @@
               <li data-pg-only="all" hidden><button class="dropdown__item" type="button" role="menuitem"><svg class="lexicon-icon dropdown__item-icon"><use href="#upload"></use></svg>Multiple Files</button></li>
               <li data-pg-only="all" hidden><button class="dropdown__item" type="button" role="menuitem"><svg class="lexicon-icon dropdown__item-icon"><use href="#video"></use></svg>External Video</button></li>
               <li class="dropdown__divider" role="separator" data-imp-li hidden></li>
-              <li data-imp-li hidden><button class="dropdown__item dropdown__item--ai" type="button" role="menuitem" data-imp-new><svg class="lexicon-icon dropdown__item-icon"><use href="#stars"></use></svg>From Google Drive</button></li>
+              <li data-imp-li hidden><button class="dropdown__item dropdown__item--ai" type="button" role="menuitem" data-imp-new><svg class="lexicon-icon dropdown__item-icon"><use href="#stars"></use></svg>Import from Google Drive</button></li>
               <li class="dropdown__divider" role="separator" data-ana-new></li>
               <li class="dropdown__group-title" data-ana-new>Import with AI</li>
               <li data-ana-new><button class="dropdown__item" type="button" role="menuitem" data-bring="files"><svg class="lexicon-icon dropdown__item-icon"><use href="#upload"></use></svg>From Your Computer</button></li>
@@ -1868,7 +1868,7 @@
       <li><button class="dropdown__item" type="button" role="option" data-step="g25"><span class="dropdown__item-text">Import into Contents<span class="dropdown__item-description">From Contents: link the Google account and import a Drive folder</span></span></button></li>
       <li><button class="dropdown__item" type="button" role="option" data-step="g26"><span class="dropdown__item-text">Import into a Project<span class="dropdown__item-description">From the project: contents first, then each one goes to its subtask</span></span></button></li>
       <li><button class="dropdown__item" type="button" role="option" data-step="g27"><span class="dropdown__item-text">Import into a Task<span class="dropdown__item-description">From the Email Sequence task: only its document</span></span></button></li>
-      <li><button class="dropdown__item" type="button" role="option" data-step="g28"><span class="dropdown__item-text">Import from a New Menu<span class="dropdown__item-description">From Google Drive in the New menus of the space, All, Contents and Files</span></span></button></li>
+      <li><button class="dropdown__item" type="button" role="option" data-step="g28"><span class="dropdown__item-text">Import from a New Menu<span class="dropdown__item-description">Import from Google Drive in the New menus of the space, All, Contents and Files</span></span></button></li>
     </ul>
   </div>
 </div>
@@ -2046,7 +2046,7 @@
     $$('[data-pg-not]').forEach(function(el){ el.hidden = el.getAttribute('data-pg-not') === pg; });
     $$('[data-new-menu]').forEach(function(ul){
       ul.innerHTML = NEW_MENUS[ul.getAttribute('data-new-menu')].map(function(x){ return '<li><button class="dropdown__item" type="button" role="menuitem">' + icon(x[0], 'dropdown__item-icon') + x[1] + '</button></li>'; }).join('') +
-        (on ? '<li class="dropdown__divider" role="separator"></li><li><button class="dropdown__item dropdown__item--ai" type="button" role="menuitem" data-imp-new>' + icon('stars', 'dropdown__item-icon') + 'From Google Drive</button></li>' : '');
+        (on ? '<li class="dropdown__divider" role="separator"></li><li><button class="dropdown__item dropdown__item--ai" type="button" role="menuitem" data-imp-new>' + icon('stars', 'dropdown__item-icon') + 'Import from Google Drive</button></li>' : '');
     });
   }
   function showCmsPage(pg){
