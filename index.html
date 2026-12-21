@@ -92,6 +92,7 @@
   .list-text--strong { font-weight: var(--font-weight-bold); }
   .menu-anchor { position: relative; display: inline-flex; }
   .menu-anchor > .dropdown { position: absolute; top: calc(100% + var(--spacing-2)); z-index: 40; }
+  .control-menu .menu-anchor > .dropdown { z-index: 110; } /* header menus open above the docked AI Assistant */
   .menu-anchor > .dropdown--end { right: 0; }
   .menu-anchor > .dropdown--up { top: auto; bottom: calc(100% + var(--spacing-2)); right: 0; }
   .menu-anchor:not(.is-open) > .dropdown { display: none; }
@@ -204,7 +205,12 @@
           <li><button class="dropdown__item" type="button" role="menuitem" data-app="make"><svg class="lexicon-icon dropdown__item-icon"><use href="#magic"></use></svg>Site Generator</button></li>
         </ul>
       </div>
-      <span class="sticker sticker--lg sticker--circle sticker--outline sticker--warning" aria-label="Ana Souza" role="img" data-persona-avatar>AS</span>
+      <div class="menu-anchor" data-menu>
+        <button class="control-menu__btn" type="button" aria-label="Account Menu" aria-haspopup="menu" aria-expanded="false" data-menu-trigger>
+          <span class="sticker sticker--circle sticker--outline sticker--warning" aria-hidden="true" data-persona-avatar>AS</span>
+        </button>
+        <ul class="dropdown dropdown--end" role="menu" style="min-width: 260px;" data-account-menu></ul>
+      </div>
     </div>
   </header>
 
@@ -466,7 +472,12 @@
           <li><button class="dropdown__item" type="button" role="menuitem" data-app="make"><svg class="lexicon-icon dropdown__item-icon"><use href="#magic"></use></svg>Site Generator</button></li>
         </ul>
       </div>
-      <span class="sticker sticker--lg sticker--circle sticker--outline sticker--warning" aria-label="Ana Souza" role="img" data-persona-avatar>AS</span>
+      <div class="menu-anchor" data-menu>
+        <button class="control-menu__btn" type="button" aria-label="Account Menu" aria-haspopup="menu" aria-expanded="false" data-menu-trigger>
+          <span class="sticker sticker--circle sticker--outline sticker--warning" aria-hidden="true" data-persona-avatar>AS</span>
+        </button>
+        <ul class="dropdown dropdown--end" role="menu" style="min-width: 260px;" data-account-menu></ul>
+      </div>
     </div>
   </header>
 
@@ -791,6 +802,40 @@
 </div>
 
 <!-- ═════════════════════ AI Hub · Agent Builder › Instructions ═════════════════════ -->
+<!-- ═════════════════════ Account Settings (avatar menu) ═════════════════════ -->
+<div class="app" id="view-account" hidden>
+  <header class="control-menu">
+    <div class="control-menu__left">
+      <div class="control-menu__btns">
+        <button class="control-menu__btn" type="button" aria-label="Toggle Product Menu"><svg class="lexicon-icon"><use href="#product-menu-open"></use></svg></button>
+        <button class="control-menu__btn" type="button" aria-label="Back" data-account-back><svg class="lexicon-icon"><use href="#angle-left"></use></svg></button>
+      </div>
+      <span class="control-menu__title">Account Settings</span>
+    </div>
+    <div class="control-menu__right">
+      <div class="menu-anchor" data-menu>
+        <button class="control-menu__btn" type="button" aria-label="Account Menu" aria-haspopup="menu" aria-expanded="false" data-menu-trigger>
+          <span class="sticker sticker--circle sticker--outline sticker--warning" aria-hidden="true" data-persona-avatar>AS</span>
+        </button>
+        <ul class="dropdown dropdown--end" role="menu" style="min-width: 260px;" data-account-menu></ul>
+      </div>
+    </div>
+  </header>
+  <nav class="navbar">
+    <ul class="navbar__list">
+      <li><a href="#" class="navbar__item is-active" aria-current="page">General</a></li>
+      <li><a href="#" class="navbar__item">Contact</a></li>
+      <li><a href="#" class="navbar__item">Preferences</a></li>
+    </ul>
+  </nav>
+  <div class="app-row">
+    <nav class="cms-menu" aria-label="Account Settings">
+      <ul class="cms-menu__groups"><li><ul class="vert-nav__list" id="account-nav"></ul></li></ul>
+    </nav>
+    <main class="page"><div class="page__pad" style="padding-top: var(--spacing-5);" id="account-panel"></div></main>
+  </div>
+</div>
+
 <div class="app" id="view-aihub" hidden>
   <header class="control-menu">
     <div class="control-menu__left">
@@ -819,7 +864,12 @@
           <li><button class="dropdown__item" type="button" role="menuitem" data-app="make"><svg class="lexicon-icon dropdown__item-icon"><use href="#magic"></use></svg>Site Generator</button></li>
         </ul>
       </div>
-      <span class="sticker sticker--lg sticker--circle sticker--outline sticker--warning" aria-label="Ana Souza" role="img" data-persona-avatar>AS</span>
+      <div class="menu-anchor" data-menu>
+        <button class="control-menu__btn" type="button" aria-label="Account Menu" aria-haspopup="menu" aria-expanded="false" data-menu-trigger>
+          <span class="sticker sticker--circle sticker--outline sticker--warning" aria-hidden="true" data-persona-avatar>AS</span>
+        </button>
+        <ul class="dropdown dropdown--end" role="menu" style="min-width: 260px;" data-account-menu></ul>
+      </div>
     </div>
   </header>
   <div class="app-row">
@@ -909,7 +959,12 @@
           <li><button class="dropdown__item" type="button" role="menuitem" data-app="make"><svg class="lexicon-icon dropdown__item-icon"><use href="#magic"></use></svg>Site Generator</button></li>
         </ul>
       </div>
-      <span class="sticker sticker--lg sticker--circle sticker--outline sticker--warning" aria-label="Ana Souza" role="img" data-persona-avatar>AS</span>
+      <div class="menu-anchor" data-menu>
+        <button class="control-menu__btn" type="button" aria-label="Account Menu" aria-haspopup="menu" aria-expanded="false" data-menu-trigger>
+          <span class="sticker sticker--circle sticker--outline sticker--warning" aria-hidden="true" data-persona-avatar>AS</span>
+        </button>
+        <ul class="dropdown dropdown--end" role="menu" style="min-width: 260px;" data-account-menu></ul>
+      </div>
     </div>
   </header>
   <div class="app-row">
@@ -1969,7 +2024,7 @@
     paula: { name:'Paula Rocha', ini:'PR', first:'Paula' }
   };
   function P(){ return PERSONAS[S.persona] || PERSONAS.ana; }
-  function applyPersona(){ $$('[data-persona-avatar]').forEach(function(a){ a.textContent = P().ini; a.setAttribute('aria-label', P().name); }); if (typeof syncNewMenus === 'function') syncNewMenus(); }
+  function applyPersona(){ $$('[data-persona-avatar]').forEach(function(a){ a.textContent = P().ini; a.setAttribute('aria-label', P().name); }); if (typeof syncNewMenus === 'function') syncNewMenus(); if (typeof syncAccountMenus === 'function') syncAccountMenus(); }
   var GUIDED = { g25:'Import into Contents', g26:'Import into a Project', g27:'Import into a Task', g28:'Import from a New Menu' }, GUIDED_ALL = { g1:'From Liferay CMS', g2:'From AI Hub', g3:'From the Site Generator', g4:'Site Generator After the Import', g5:'Bruno · Page Mocks', g6:'Carla · Campaign Brief', g7:'Paula · Campaign Idea in CMP', g15:'Paula · Campaign Idea Without a Due Date', g16:'Paula · Two Documents Disagree', g17:'Paula · A File Without Context', g14:'Paula · Update a Project with New Material', g8:'Paula · Complete the Tasks', g11:'Paula · Complete the Tasks (Google Account Linked)', g9:'Paula · Complete the Tasks (No Drive)', g10:'Paula · Bring Content into Liferay', g12:'Paula · Bring Content (Drive Connected)', g13:'Paula · Bring Content from an External Repository', g18:'Paula · Complete One Task', g19:'Paula · Complete Selected Tasks', g20:'Paula · Complete a Task Without a Structure', g23:'Paula · Complete a Task in Google Drive', g21:'Paula · Complete a Task in Google Drive, Account Linked', g22:'Paula · A Task That Needs a Presentation, in Google Drive', g24:'Paula · Ask in the Chat for Google Drive', g25:'Paula · Import from Google Drive into Contents', g26:'Paula · Import from Google Drive into a Project', g27:'Paula · Import from Google Drive into a Task', g28:'Paula · Import from a New Menu' };
   function setFlow(step){
     if (typeof step === 'number' && Chat.guided) return;
@@ -2008,6 +2063,36 @@
     if (a) { e.preventDefault(); if (S.view !== 'contents') showView('contents'); renderContents(); showCmsPage(a.getAttribute('data-cms-page')); return; }
     var b = e.target.closest('[data-imp-new]'); if (!b) return;
     closeMenus(); chatOpen(ctxNow()); impStart('Import from Google Drive.', true);
+  });
+  /* Account menu (avatar) and Account Settings › Apps: where the person sees and unlinks their Google account */
+  var ACCOUNT_MENU = [['My Sites','My CMS Homepage','My Profile','My Dashboard'],['Notifications','Shared Content','My Submissions','My Workflow Tasks'],['Account Settings','My Connected Applications','My Organizations','My Subscriptions'],['Sign Out']];
+  var ACCOUNT_TABS = [['info','Information'],['orgs','Organizations'],['members','Memberships'],['roles','Roles'],['password','Password'],['apps','Apps']];
+  function syncAccountMenus(){
+    $$('[data-account-menu]').forEach(function(ul){
+      ul.innerHTML = '<li class="dropdown__group-title">' + esc(P().name) + '</li>' + ACCOUNT_MENU.map(function(g, i){
+        return (i ? '<li class="dropdown__divider" role="separator"></li>' : '') + g.map(function(t){ return '<li><button class="dropdown__item" type="button" role="menuitem"' + (t === 'Account Settings' ? ' data-account-open' : '') + '>' + t + '</button></li>'; }).join('');
+      }).join('');
+    });
+  }
+  function renderAccount(){
+    var tab = S.accTab || 'info';
+    $('#account-nav').innerHTML = ACCOUNT_TABS.map(function(t){ return '<li><a href="#" class="vert-nav__item' + (t[0] === tab ? ' is-active" aria-current="page' : '') + '" data-account-tab="' + t[0] + '">' + t[1] + '</a></li>'; }).join('');
+    var body;
+    if (tab === 'apps') body = '<h2 class="sheet-title">Apps</h2><p class="sheet-text">Your account is connected to the following third party apps.</p>' +
+      (S.gLinked
+        ? '<ul class="list"><li class="list__row"><span class="list__sticker">' + icon('google-drive') + '</span><div class="list__content"><span class="list-text list-text--strong">Google Drive</span><span class="list__subtitle">Linked as ' + GOOGLE_ACCOUNT + ' · Used by the AI Assistant to create and import documents</span></div><div class="list__actions"><button class="btn btn--secondary btn--sm" type="button" data-account-unlink>Unlink</button></div></li></ul>'
+        : '<p class="sheet-text muted">No applications have been approved yet.</p>');
+    else if (tab === 'info') body = '<h2 class="sheet-title">Information</h2><div class="sheet-row"><label class="input"><span class="input__label">First Name</span><input class="input__field" type="text" value="' + esc(P().name.split(' ')[0]) + '"></label><label class="input"><span class="input__label">Last Name</span><input class="input__field" type="text" value="' + esc(P().name.split(' ').slice(1).join(' ')) + '"></label></div>';
+    else body = '<h2 class="sheet-title">' + ACCOUNT_TABS.filter(function(t){ return t[0] === tab; })[0][1] + '</h2>';
+    $('#account-panel').innerHTML = '<section class="sheet">' + body + '</section>';
+  }
+  document.addEventListener('click', function(e){
+    var o = e.target.closest('[data-account-open]');
+    if (o) { closeMenus(); S.accTab = 'info'; if (S.view !== 'account') S.prevView = S.view; showView('account'); return; }
+    var t = e.target.closest('[data-account-tab]');
+    if (t) { e.preventDefault(); S.accTab = t.getAttribute('data-account-tab'); renderAccount(); return; }
+    if (e.target.closest('[data-account-back]')) { showView(S.prevView || 'contents'); return; }
+    if (e.target.closest('[data-account-unlink]')) { S.gLinked = false; renderAccount(); toast('Google Drive unlinked. The AI Assistant asks you to link it again next time.'); }
   });
   /* ═════════ Contents list ═════════ */
   function statusLabels(it){
@@ -2096,7 +2181,8 @@
   document.addEventListener('click', function(e){
     var g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault();
     var v = g.getAttribute('data-go'), k = v.split(':')[0], a = v.slice(k.length + 1);
-    if (k === 'contents') { S.cmsPage = 'contents'; showView('contents'); renderContents(); showCmsPage('contents'); }
+    if (k === 'account') { S.accTab = 'apps'; if (S.view !== 'account') S.prevView = S.view; showView('account'); }
+    else if (k === 'contents') { S.cmsPage = 'contents'; showView('contents'); renderContents(); showCmsPage('contents'); }
     else if (k === 'aihub') showView('aihub');
     else if (k === 'pages') { showView('make'); mkStep('review'); }
     else if (k === 'project') { var c = cmpS(); c.view = 'project'; c.tab = a || 'tasks'; showView('cmp'); }
@@ -2107,7 +2193,7 @@
     else if (k === 'gdoc') gdocOpen(a);
     else if (k === 'bredit') brEdit(+a);
   });
-  function showView(v){ S.view = v; $('#view-contents').hidden = v !== 'contents'; $('#view-editor').hidden = v !== 'editor'; $('#view-aihub').hidden = v !== 'aihub'; $('#view-make').hidden = v !== 'make'; $('#view-cmp').hidden = v !== 'cmp'; if (v === 'cmp') renderCmp(); if (v === 'aihub') renderAihub(); if (v === 'make') renderMake(); if (v === 'contents') showCmsPage(S.cmsPage || 'contents'); }
+  function showView(v){ S.view = v; $('#view-contents').hidden = v !== 'contents'; $('#view-editor').hidden = v !== 'editor'; $('#view-aihub').hidden = v !== 'aihub'; $('#view-make').hidden = v !== 'make'; $('#view-cmp').hidden = v !== 'cmp'; $('#view-account').hidden = v !== 'account'; if (v === 'account') renderAccount(); if (v === 'cmp') renderCmp(); if (v === 'aihub') renderAihub(); if (v === 'make') renderMake(); if (v === 'contents') showCmsPage(S.cmsPage || 'contents'); }
   document.addEventListener('click', function(e){
     var ed = e.target.closest('[data-edit]'); if (ed) { e.preventDefault(); openEditor(+ed.getAttribute('data-edit')); return; }
     if (e.target.closest('[data-back]')) { if (S.draft) { var bk = S.draft.back; S.draft = null; showView(bk); if (bk === 'contents') renderContents(); return; } S.editing = null; showView('contents'); renderContents(); }
@@ -4994,7 +5080,7 @@
       btns([{ label:'Link Google Account', icon:'google', kind:'secondary', ai:false, fn:function(){
         user('Link my Google account.');
         var m = working('Waiting for you to sign in with Google and allow access...'), sid = Chat.sid;
-        setTimeout(function(){ m.remove(); if (sid !== Chat.sid) return; S.gLinked = true; bot('Linked as ' + GOOGLE_ACCOUNT + '.'); think(800, nextStep); }, 2200);
+        setTimeout(function(){ m.remove(); if (sid !== Chat.sid) return; S.gLinked = true; bot('Linked as ' + GOOGLE_ACCOUNT + '. You can unlink it in ' + goA('account', 'Account Settings › Apps') + '.'); think(800, nextStep); }, 2200);
       } }]));
   }
   function stepGdocsCreate(){
