@@ -1,5 +1,7 @@
 # Import External Documents · MVP (LPD-120664)
 
+> **Concept prototype, subject to change.** This is a design exploration, not a product commitment: features, names and flows may change or never ship. All data shown is fictitious.
+
 Clickable prototype of the MVP of the **Import External Documents** agent, part of the initiative *AI-assisted content lifecycle for marketing teams* (LPD-120660).
 
 From the AI Assistant chat, from anywhere, the person asks to import Google Docs and Sheets from Google Drive:
