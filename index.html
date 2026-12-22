@@ -5408,7 +5408,7 @@
 
   /* ═════════ Flow switcher ═════════ */
   /* ═════════ Import from Google Drive as structured content (LPD-120664, MVP) ═════════
-     Asked in the chat, from anywhere. Unless the request names the documents, the person selects them in a Google Drive item selector. The agent always imports into Contents first (drafts, one content per block that fits
+     Asked in the chat, from anywhere. The person selects the documents in a Google Drive item selector (already selected when the request names them); from a task, the agent imports that task's documents without asking. The agent always imports into Contents first (drafts, one content per block that fits
      a structure); when the person is in a project or a task, it then adds each content to the subtask it belongs to. */
   var IMP_DRIVE = 'My Drive › Sol Viagens — Férias de Julho';
   var IMP_DOCS = [
@@ -5437,7 +5437,7 @@
   function gdAll(n){ return Object.keys(n.kids).reduce(function(a, k){ return a.concat(gdAll(n.kids[k])); }, n.docs.slice()); }
   function gdCan(ids){ return ids.filter(function(id){ return !impDoc(id).no; }); }
   function gdFolders(n, path){ return Object.keys(n.kids).reduce(function(a, k){ var p = path.concat([k]); return a.concat([{ n:k, p:p }], gdFolders(n.kids[k], p)); }, []); }
-  function gpOpen(onPick, path){ GP = { path:path, sel:{}, q:'', onPick:onPick }; $('#gpick-search').value = ''; gpRender(); openModal('m-gpick'); }
+  function gpOpen(onPick, path, pre){ GP = { path:path, sel:{}, q:'', onPick:onPick }; (pre || []).forEach(function(id){ GP.sel[id] = true; }); $('#gpick-search').value = ''; gpRender(); openModal('m-gpick'); }
   function gpBox(ids, name, attr){
     var can = gdCan(ids), on = can.filter(function(id){ return GP.sel[id]; }).length, all = can.length && on === can.length;
     return '<label class="checkbox' + (on && !all ? ' is-indeterminate' : '') + '" aria-label="' + esc(can.length ? 'Select ' + name : name + ' can\'t be imported') + '"><input type="checkbox" class="checkbox__input" ' + attr + '="' + can.join(' ') + '"' + (all ? ' checked' : '') + (can.length ? '' : ' disabled') + '><span class="checkbox__box"><svg class="checkbox__icon checkbox__icon--check"><use href="#check-small"></use></svg><svg class="checkbox__icon checkbox__icon--hr"><use href="#hr"></use></svg></span></label>';
@@ -5498,7 +5498,8 @@
     if (!m.space) return impSpace();
     return impCreate();
   }
-  /* Which documents: in a task, the ones its subtasks point to; otherwise the folder the person named (or the project's) */
+  /* Which documents: in a task, the ones its subtasks point to; otherwise the person selects them in the Google Drive item selector.
+     When the request names the project's documents, it opens in their folder with them already selected */
   function impPick(){
     var m = IMP(), c = cmpS();
     if (!/sol viagens|(project|task)\W?s? documents/i.test(m.said)) return impChoose();
@@ -5509,15 +5510,11 @@
       bot(cmpFind(m.task, c.proj).t + ' has ' + (ds.length === 1 ? '1 document' : ds.length + ' documents') + ' in Google Drive: ' + ds.map(function(d){ return '<strong>' + esc(d.t) + '</strong>'; }).join(', ') + '.');
       return impRead();
     }
-    var rows = IMP_DOCS.filter(function(d){ return !d.no; }).map(function(d){
-      var sub = GKIND[d.k][0] + (m.mode === 'project' ? ' · ' + (d.task ? 'For ' + esc(cmpFind(d.task, c.proj).t) : 'For no task') : '');
-      return { id:d.id, t:esc(d.t), sub:sub, on:true }; });
-    bot('These are in <strong>' + esc(IMP_DRIVE) + '</strong>' + (m.mode === 'project' ? ', the project\'s folder' : '') + '. I can\'t import the presentation: slides can\'t become contents.',
-      pickCard('Which documents do I import?', rows, 'Import', '', function(ids){ m.ids = ids; user(ids.length === 1 ? 'Import it.' : 'Import these ' + ids.length + '.'); impRead(); }));
+    impChoose(gdCan(gdNode(['My Drive', GD_FOLDER]).docs));
   }
-  /* Nothing named: the Google Drive item selector opens, with the button in the chat to open it again if it was closed */
-  function impChoose(){
-    var m = IMP(), sid = Chat.sid, path = m.mode === 'cms' ? ['My Drive'] : ['My Drive', GD_FOLDER];
+  /* The Google Drive item selector opens (pre: documents already selected), with the button in the chat to open it again if it was closed */
+  function impChoose(pre){
+    var m = IMP(), sid = Chat.sid, path = m.mode === 'cms' && !pre ? ['My Drive'] : ['My Drive', GD_FOLDER];
     var open = function(){ gpOpen(function(ids){
       $$('button', msg).forEach(function(b){ b.disabled = true; });
       var par = gdFolders(GDRIVE, []).filter(function(f){ return f.p.length > 1 && ids.every(function(id){ return gdAll(gdNode(f.p)).indexOf(id) > -1; }); }).pop();
@@ -5526,8 +5523,8 @@
       user(full && ids.length > 1 ? 'Import the ' + par.n + ' folder.' : ids.length < 3 ? 'Import ' + ids.map(function(id){ return impDoc(id).t; }).join(' and ') + '.' : 'Import these ' + ids.length + ' documents.');
       if (out.length) bot('I leave out ' + out.map(function(id){ return '<strong>' + esc(impDoc(id).t) + '</strong>'; }).join(' and ') + ': slides can\'t become contents.');
       impRead();
-    }, path); return 'keep'; };
-    var msg = bot('Choose the folder or the documents to import.', btns([{ label:'Choose from Google Drive', icon:'google-drive', kind:'secondary', ai:false, fn:open }]));
+    }, path, pre); return 'keep'; };
+    var msg = bot(pre ? 'I selected the documents in <strong>' + esc(IMP_DRIVE) + '</strong>. Check them before I import them.' : 'Choose the folder or the documents to import.', btns([{ label:'Choose from Google Drive', icon:'google-drive', kind:'secondary', ai:false, fn:open }]));
     setTimeout(function(){ if (sid === Chat.sid && S.imp === m && !m.ids) open(); }, 900);
   }
   /* The mapping: each document, the structure its blocks go to and how many contents; fields that didn't map are flagged */

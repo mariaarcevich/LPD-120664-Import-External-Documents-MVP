@@ -8,7 +8,7 @@ From the AI Assistant chat, or from **Import from Google Drive** in the New menu
 
 - The agent links the Google account the first time (it can be unlinked in Account Settings › Apps).
 - The person selects a folder or single documents in a Google Drive selector, with search. Google Slides can't be imported.
-- When the request already says which documents ("Import the project's documents"), the agent lists them in the chat to choose from, without the selector.
+- From a project, "Import the project's documents" opens the selector in the project's folder, with its documents already selected. From a task, the agent imports that task's documents without asking.
 - It reads them and shows how they map to the content structures: the structure and the number of contents per document, and the fields that stay empty.
 - A document that fits no structure: the agent proposes a new structure (Create It or Leave It Out), so everything imports as structured content.
 - It always imports into **Contents** first, as drafts, in a new folder named after the Drive folder. The documents stay in Google Drive as they are.
